@@ -1,0 +1,183 @@
+body {
+    /* MODIFICACIÓN: Fondo amarillo simple */
+    background: #ffffff; /* Amarillo */
+    
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    display: flex; 
+    flex-direction: column; /* Cambiado a columna para que el h1 vaya arriba */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+}
+
+h1 {
+    /* MODIFICACIÓN: Quitado 'display: none;' */
+    color: #000000; /* Color oscuro para que contraste con el amarillo */
+    margin-bottom: 10px;
+    font-size: 1.5em; /* Tamaño visible */
+}
+
+/* ------------------------------------------------------------------ */
+/* CUERPO PRINCIPAL DE LA CONSOLA GAME BOY */
+/* ------------------------------------------------------------------ */
+#gameboy-console-body {
+    /* ... (resto del código sin cambios en esta sección) ... */
+    background: #e0e0e0; 
+    width: 90vw; 
+    max-width: 400px; 
+    border-radius: 15px;
+    box-shadow: 
+        inset 0 0 10px rgba(0,0,0,0.2), 
+        0 10px 20px rgba(0,0,0,0.3); 
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; 
+}
+
+/* ------------------------------------------------------------------ */
+/* CONTROLES DE INFO (NUEVA POSICIÓN) */
+/* ------------------------------------------------------------------ */
+#info {
+    position: static; 
+    top: initial; 
+    left: initial;
+    transform: none;
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #333; 
+    display: flex;
+    flex-direction: row; 
+    justify-content: space-around; 
+    align-items: center;
+    background: none;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+#info span, #info button {
+    margin: 0 5px; 
+    font-size: 14px;
+}
+#info button {
+    background-color: #606060;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#info button:hover {
+    background-color: #707070;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* PANTALLA DE LA GAME BOY (CONTENEDOR DEL CANVAS Y LA INFO) */
+/* ------------------------------------------------------------------ */
+#gameboy-screen-container {
+    background-color: #3f513f; 
+    width: 90%;
+    max-width: 250px; 
+    height: 250px; 
+    border-radius: 5px;
+    box-shadow: 
+        inset 0 0 10px rgba(0,0,0,0.8), 
+        0 0 0 5px #1a1a1a, 
+        0 0 0 8px #5c5c5c; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 0; 
+}
+
+#mazeCanvas {
+    background: #90a07e; 
+    border: none; 
+    margin: 0;
+    max-width: 95%; 
+    max-height: 95%; 
+    width: auto;
+    height: auto;
+    aspect-ratio: 1 / 1; 
+}
+
+
+/* ------------------------------------------------------------------ */
+/* CONTROLES D-PAD (CRUCETA FUNCIONAL) */
+/* ------------------------------------------------------------------ */
+
+#controls-container {
+    /* ... (resto del código sin cambios en esta sección) ... */
+    position: static; 
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    width: 100%;
+    display: flex;
+    justify-content: center; 
+    margin-top: 20px; 
+}
+
+#dpad {
+    display: grid;
+    grid-template-columns: 1fr 0.5fr 1fr; 
+    grid-template-rows: 1fr 0.5fr 1fr; 
+    gap: 0px; 
+    width: 130px; 
+    height: 130px; 
+    background-color: #333; 
+    border-radius: 10px; 
+    position: relative; 
+    overflow: hidden; 
+}
+
+#dpad::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px; 
+    height: 30px;
+    background-color: #222; 
+    border-radius: 5px; 
+    z-index: 1; 
+}
+
+.control-btn {
+    padding: 0;
+    margin: 0;
+    font-size: 20px;
+    cursor: pointer;
+    background-color: #555; 
+    color: white;
+    border: none; 
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color 0.1s ease;
+    z-index: 2; 
+}
+
+.up    { grid-area: 1 / 2 / 2 / 3; border-bottom: 2px solid #222; } 
+.left  { grid-area: 2 / 1 / 3 / 2; border-right: 2px solid #222; }
+.right { grid-area: 2 / 3 / 3 / 4; border-left: 2px solid #222; }
+.down  { grid-area: 3 / 2 / 4 / 3; border-top: 2px solid #222; }
+
+.empty-center { display: none; }
+
+.control-btn:active {
+    background-color: #ffea00;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.7);
+}
